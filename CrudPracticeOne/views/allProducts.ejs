@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Registered Products</title>
+  <%- include('cdn.ejs') %>
+  <style>
+    body {
+      background-color: #f8f9fc;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .container {
+      margin-top: 50px;
+    }
+
+    .table thead {
+      background-color: #0d6efd;
+      color: #fff;
+    }
+
+    .btn-action {
+      border-radius: 6px;
+      font-weight: 500;
+      padding: 6px 12px;
+    }
+
+    .btn-edit {
+      background-color: #ffc107;
+      color: #fff;
+    }
+
+    .btn-edit:hover {
+      background-color: #e0a800;
+    }
+
+    .btn-delete {
+      background-color: #dc3545;
+      color: #fff;
+    }
+
+    .btn-delete:hover {
+      background-color: #bb2d3b;
+    }
+
+    .top-buttons {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .top-buttons a {
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="top-buttons">
+      <h2 class="fw-bold text-primary">Registered Products</h2>
+      <a href="/" class="btn btn-outline-primary">+ Add New Product</a>
+    </div>
+
+    <div class="table-responsive shadow-sm rounded">
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Product Name</th>
+            <th>Serial Number</th>
+            <th>Purchase Date</th>
+            <th>Purchase Location</th>
+            <th>Customer Email</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% resultProducts.forEach((product, index) => { %>
+            <tr>
+              <td><%= index + 1 %></td>
+              <td><%= product.productName %></td>
+              <td><%= product.serialNumber %></td>
+              <td><%= product.purchaseDate %></td>
+              <td><%= product.purchaseLocation %></td>
+              <td><%= product.customerEmail %></td>
+              <td>
+                <a href="/edit/<%= product._id %>" class="btn btn-edit btn-action me-2">Edit</a>
+                <a href="/delete/<%= product._id %>" class="btn btn-delete btn-action">Delete</a>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+
+</html>

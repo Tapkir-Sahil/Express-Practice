@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Registration Form</title>
+  <%- include('cdn.ejs') %>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f4f7fb;
+      color: #333;
+    }
+
+    .card {
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-custom {
+      background-color: #0d6efd;
+      color: #fff;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: 0.3s ease;
+    }
+
+    .btn-custom:hover {
+      background-color: #0b5ed7;
+    }
+
+    input.form-control {
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    input.form-control:focus {
+      border-color: #0d6efd;
+      box-shadow: 0 0 8px rgba(13, 110, 253, 0.3);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container d-flex flex-column justify-content-center align-items-center vh-100">
+    
+    <!-- View All Products Button -->
+    <div class="mb-4 text-center">
+      <a href="/allproducts" class="btn btn-outline-primary px-4 py-2 fw-semibold shadow-sm">
+        <i class="bi bi-table"></i> View All Products
+      </a>
+    </div>
+
+    <!-- Form Card -->
+    <div class="card p-4 w-100" style="max-width: 500px;">
+      <h2 class="text-center mb-4 fw-bold text-primary">Product Registration</h2>
+
+      <form action="/register" method="POST">
+        <div class="mb-3">
+          <label for="productName" class="form-label">Product Name</label>
+          <input type="text" class="form-control" id="productName" name="productName" placeholder="Enter product name" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="serialNumber" class="form-label">Serial Number</label>
+          <input type="text" class="form-control" id="serialNumber" name="serialNumber" placeholder="Enter serial number" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="purchaseDate" class="form-label">Date of Purchase</label>
+          <input type="date" class="form-control" id="purchaseDate" name="purchaseDate" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="purchaseLocation" class="form-label">Place of Purchase</label>
+          <input type="text" class="form-control" id="purchaseLocation" name="purchaseLocation" placeholder="Enter store or location" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="customerEmail" class="form-label">Your Email</label>
+          <input type="email" class="form-control" id="customerEmail" name="customerEmail" placeholder="Enter your email" required>
+        </div>
+
+        <button type="submit" class="btn btn-custom w-100">Register Product</button>
+      </form>
+    </div>
+  </div>
+</body>
+
+</html>
